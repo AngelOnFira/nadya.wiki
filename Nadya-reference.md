@@ -1,5 +1,7 @@
 # Basics
 
+## Belts
+
 In Nadya, you move variables around a factory on conveyor belts, and combine them to create new variables. Belts can either go horizontally with `_` or vertically with `|`. The floor of the factory is represented with periods `.`. A trivial program in Nadya might just be a factory floor.
 
 ```
@@ -33,11 +35,64 @@ When Nadya reads a `.nya` file, it first looks for the output, and finds all of 
 
 ```
 .....
+.v...
 .>v..
 ..v..
 ..W..
 .....
 ```
+
+## Variables and Values
+
+In Nadya, variables move around and interact with one another to change their values. Spawners will put new variables onto a belt. While a variable is moving around, you'll only see it in the form `O`, and not by its value. There are two kinds of spawners; file spawners and digit spawners.
+
+### Digit spawners
+
+### File spawners
+
+A file spawner can be placed on the factory with `F`. If a file spawner is used at all in a program, Nadya will look for a file `input.txt` and parse each line as an integer. If the file is missing, or any lines can't be parsed as an integer, Nadya will crash. Say an `input.txt` file contains the following:
+
+```
+5
+4
+3
+```
+
+And the factory
+
+```
+...
+.F.
+.|.
+.W.
+...
+```
+
+With this factory the following factory, Nadya will produce the output
+
+```
+5
+4
+3
+5
+4
+3
+5
+4
+3
+...
+```
+
+As we can see, Nadya will loop a file once it reaches the end.
+
+# Operators
+
+Nadya currently has two operators that can be used. Nadya can do addition `+` and multiplication `*`. Here is a program that makes use of operators
+
+```
+
+
+Currently, 
 
 # Gotchas (bugs in disguise)
 
