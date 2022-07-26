@@ -48,6 +48,26 @@ In Nadya, variables move around and interact with one another to change their va
 
 ### Digit spawners
 
+The digits `0` `1` `2` ... `9` will all spawn variables onto a (single) adjacent belt that contain that value. This program
+
+```
+...
+.3.
+.|.
+.W.
+...
+```
+
+Will output
+
+```
+3
+3
+3
+3
+...
+```
+
 ### File spawners
 
 A file spawner can be placed on the factory with `F`. If a file spawner is used at all in a program, Nadya will look for a file `input.txt` and parse each line as an integer. If the file is missing, or any lines can't be parsed as an integer, Nadya will crash. Say an `input.txt` file contains the following:
@@ -90,9 +110,17 @@ As we can see, Nadya will loop a file once it reaches the end.
 Nadya currently has two operators that can be used. Nadya can do addition `+` and multiplication `*`. Here is a program that makes use of operators
 
 ```
+.......
+.1...3.
+.|...|.
+.__+__.
+...|...
+.5_*...
+...W...
+```
 
+This program would output 20. `1` and `3` spawn their values that are summed, and that variable with the new value 4 is multiplied against the value from `5`. This results in a variable that arrives at the output `W` that contains the value 20.
 
-Currently, 
 
 # Gotchas (bugs in disguise)
 
@@ -120,7 +148,17 @@ Belts can't run parallel to one another. This is a current limit of the language
 
 ```
 .....                  .....
-.v<<.  <-- directions  .---.
-.>>>.  belts -->       .---.
+.v<<.  <-- directions  .___.
+.>>>.  belts -->       .___.
 .....                  .....
 ```
+
+# Unknowns
+
+*Things I imagine could be a problem but haven't tested*
+
+- A spawner with multiple adjacent belts
+- Multiple outputs
+- Operators adjacent to one another
+- Belts that aren't connected to the end
+- Belts that form a cycle
